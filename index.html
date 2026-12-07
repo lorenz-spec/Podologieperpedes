@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Podologie per pedes</title>
-<meta name="description" content="Podologie per pedes in Visp – Beatrice Hildbrand Wyssen, dipl. Podologin HF. Medizinische Podologie in ruhiger, diskreter Atmosphäre.">
+<meta name="description" content="Podologie per pedes in Visp – Beatrice Hildbrand Wyssen, Podologin SPV. Medizinische Podologie in ruhiger, diskreter Atmosphäre.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Podologie per pedes – Visp">
-<meta property="og:description" content="Medizinische Podologie in ruhiger, diskreter Atmosphäre. Beatrice Hildbrand Wyssen, dipl. Podologin HF, beim Bahnhof Visp.">
+<meta property="og:description" content="Medizinische Podologie in ruhiger, diskreter Atmosphäre. Beatrice Hildbrand Wyssen, Podologin SPV, im Postgebäude Visp, 1. Stock.">
 <meta property="og:image" content="beatrice-hildbrand-wyssen.jpg">
 <meta name="theme-color" content="#0E2B26">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2B26'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23D8BF8F'%3Epp%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="perpedes-signet-dunkelgruen.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Podologie per pedes","founder":"Beatrice Hildbrand Wyssen","telephone":"+41787751917","url":"https://www.podologieperpedes.ch","address":{"@type":"PostalAddress","streetAddress":"Brückenweg 6","postalCode":"3930","addressLocality":"Visp","addressCountry":"CH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"07:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"13:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"08:00","closes":"11:00"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +158,7 @@ dd a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:4p
 .cta{text-align:center;position:relative;overflow:hidden;background:radial-gradient(100% 120% at 50% 0%,#1d4a43,#0f2e2a 70%);color:var(--ivory)}
 .cta h2{max-width:18ch;margin:0 auto}
 .cta .btn{margin-top:34px}
+.cta-mark{display:block;width:74px;height:auto;margin:0 auto 30px;opacity:.95}
 .site-foot{background:#0a221f;padding:52px max(5vw,20px);font-size:14px;color:#b9b09f}
 .site-foot .logo{color:var(--ivory)}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
@@ -287,6 +288,63 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .formbox form{background:none;border:0;padding:0}
 .formbox select{text-overflow:ellipsis}
 .tile:hover,.svc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(14,43,38,.35)}
+/* Echte Fotos: Galerie, Lightbox, Gutschein */
+.gallery.g4p{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,19vw,280px)}
+.photo{margin:0;position:relative;overflow:hidden;cursor:zoom-in;background:var(--sage);clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.photo.p1{grid-column:span 2;grid-row:span 2}.photo.p2{grid-row:span 2}
+.gallery.in .photo{clip-path:inset(0 0 0 0)}
+.gallery.in .photo:nth-child(2){transition-delay:.15s}.gallery.in .photo:nth-child(3){transition-delay:.3s}.gallery.in .photo:nth-child(4){transition-delay:.45s}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.gallery.in .photo img{transform:scale(1)}
+.gallery.in .photo:hover img{transform:scale(1.045);transition-duration:1.2s}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(14,43,38,.72));color:#F4EFE6;font:italic 400 20px "Cormorant Garamond",serif;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.photo:hover figcaption{opacity:1;transform:none}
+@media(hover:none){.photo figcaption{opacity:1;transform:none}}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(9,24,21,.94);display:flex;align-items:center;justify-content:center;gap:12px;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{margin:0;max-width:min(1200px,86vw);text-align:center}
+.lightbox img{max-width:100%;max-height:78vh;display:block;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox figcaption{color:#E4CFA4;font:italic 400 22px "Cormorant Garamond",serif;margin-top:14px}
+.lb-x{position:absolute;top:18px;right:20px}
+.lb-x,.lb-nav{background:none;border:1px solid rgba(216,191,143,.45);color:#F4EFE6;width:48px;height:48px;font-size:18px;cursor:pointer;flex:none}
+.lb-x:hover,.lb-nav:hover{background:rgba(216,191,143,.15)}
+.vwrap{display:flex;justify-content:center;padding:20px}
+.vphoto{margin:0;position:relative;width:min(100%,360px);aspect-ratio:3/4.3;border-radius:999px 999px 4px 4px;outline:1px solid rgba(216,191,143,.6);outline-offset:14px;box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
+.vphoto .curtain{border-radius:999px 999px 4px 4px}
+.vphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+@media(max-width:780px){.gallery.g4p{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.photo.p1{grid-column:span 2;grid-row:span 1;height:auto}.lb-nav{position:absolute;bottom:22px}.lb-prev{left:calc(50% - 58px)}.lb-next{left:calc(50% + 10px)}}
+@media(prefers-reduced-motion:reduce){.photo{clip-path:none;transition:none}.photo img{transform:none;transition:none}}
+.floor{margin-top:22px;padding:14px 18px;border-left:2px solid var(--gold);background:var(--champ);font-size:16px}
+/* Premium-Fotos: Vollbild-Band + redaktionelle Reihe */
+.gallery.g3e{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);grid-auto-rows:auto;align-items:start}
+.ptile:nth-child(2){margin-top:clamp(30px,5vw,80px)}
+.ptile .photo{aspect-ratio:4/5;outline:1px solid var(--gold);outline-offset:-12px}
+.ptile .photo figcaption{display:none}
+.ptile .photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(244,239,230,.55);pointer-events:none;z-index:1}
+.pcap{margin-top:18px;color:var(--soft);font-size:15px;padding-left:16px;border-left:1px solid var(--gold)}
+.pcap b{display:block;font:italic 400 24px/1.2 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:2px}
+.pband{position:relative;height:min(84vh,780px);min-height:420px;overflow:hidden;background:#0E2B26}
+.pband-img{margin:0;position:absolute;inset:0;cursor:zoom-in}
+.pband-img img{position:absolute;left:0;width:100%;top:-12%;height:124%;object-fit:cover;will-change:transform}
+.pband-img figcaption{display:none}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,43,38,0) 35%,rgba(14,43,38,.78) 100%),linear-gradient(90deg,rgba(14,43,38,.45),transparent 55%);pointer-events:none}
+.pband::before{content:"";position:absolute;inset:clamp(12px,2vw,26px);border:1px solid rgba(216,191,143,.5);z-index:2;pointer-events:none}
+.pband-txt{position:absolute;left:max(5vw,24px);bottom:clamp(40px,7vw,90px);z-index:3;color:#F4EFE6;max-width:15ch;pointer-events:none}
+.pband-txt h2{font-size:clamp(40px,6vw,84px);color:#F7F2E9}.pband-txt h2 em{color:#E4CFA4}
+.pband-k{display:block;font-size:14px;letter-spacing:.06em;color:#D8BF8F;margin-bottom:18px}
+@media(max-width:780px){.gallery.g3e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ptile:nth-child(2){margin-top:40px}.ptile:nth-child(3){grid-column:span 2}.ptile:nth-child(3) .photo{aspect-ratio:16/10}.pband{height:62vh}}
+.gallery.g4p .photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(244,239,230,.6);pointer-events:none;z-index:1;transition:inset .6s}
+.gallery.g4p .photo:hover::after{inset:18px}
+.gallery.g4p{gap:clamp(12px,1.6vw,22px)}
+/* Logo, Foto im Bogen */
+.logoimg img{height:54px;width:auto;display:block}
+@media(max-width:600px){.logoimg img{height:36px}}
+.footlogo{height:96px;width:auto;display:block;margin-bottom:14px}
+.archimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 55%;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.hero.ready .archimg{transform:scale(1)}
+.archfade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,43,38,0) 55%,rgba(14,43,38,.35));pointer-events:none}
+.arch .branch path{stroke:#F4EFE6;stroke-opacity:.7}
+.cancel{margin-top:26px;padding:14px 18px;border-left:2px solid var(--gold);background:var(--champ);font-size:15.5px;max-width:52ch}
 /* Scroll-Animationen */
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--gild);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
@@ -330,13 +388,20 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:780px){.hero{min-height:0}.wm{font-size:34vw}}
 @media(max-width:600px){.hero .fact+.fact{border-top-color:rgba(244,239,230,.14)}}
 @media(prefers-reduced-motion:reduce){.arch{opacity:1;transform:none;transition:none}}
+.portraitwrap{position:relative}
+.portraitwrap .seal{left:auto;right:-38px;bottom:48px;width:clamp(110px,10vw,132px);z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media(max-width:780px){.portraitwrap .seal{left:auto;right:-10px;bottom:24px;width:100px;height:auto}}
+/* Leichte Übergänge zwischen Grün und Hell */
+.band.deep,.band.cta{--fade:clamp(36px,5vw,80px)}
+.band.deep{background:linear-gradient(in oklab 180deg,var(--from,var(--deep)) 0,transparent var(--fade),transparent calc(100% - var(--fade)),var(--to,var(--deep)) 100%),radial-gradient(120% 90% at 85% 0%,var(--deep2),var(--deep))}
+.band.cta{background:linear-gradient(in oklab 180deg,var(--from,var(--deep)) 0,transparent var(--fade)),radial-gradient(100% 120% at 50% 0%,#1d4a43,#0f2e2a 70%)}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <header>
   <div class="nav">
-    <a class="logo" href="#start">Podologie <i>per pedes</i><small>Beatrice Hildbrand Wyssen · Visp</small></a>
+    <a class="logo logoimg" href="#start" aria-label="per pedes – Podologie Visp"><img src="perpedes-logo-quer-weiss.svg" alt="per pedes – Podologie Visp" width="420" height="90"></a>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">☰</button>
     <ul class="menu" id="menu">
       <li><a href="#praxis">Praxis</a></li>
@@ -356,46 +421,47 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="wrap hgrid">
     <div class="htxt">
       <p class="kick">Willkommen bei per pedes</p>
-      <h1>Podologie in Visp – mit <em>Zeit</em> und Präzision.</h1>
-      <p class="sub">Medizinische Fusspflege in ruhiger, diskreter Atmosphäre. Gleich beim Bahnhof Visp.</p>
+      <h1>Podologie in Visp – <em>sanft</em> und professionell.</h1>
+      <p class="sub">Medizinische Fusspflege in ruhiger, diskreter Atmosphäre. Im Postgebäude Visp, 1. Stock.</p>
       <div class="ctas">
         <a class="btn gold" href="#termine">Termin buchen</a>
         <a class="btn line" href="tel:+41787751917">078 775 19 17</a>
       </div>
       <div class="facts">
         <a class="fact" href="#termine"><span class="fl">Heute</span><b id="hToday">–</b><small id="hState"><i class="dot"></i><em id="hStateT">–</em></small></a>
-        <a class="fact" href="https://maps.app.goo.gl/1W1grKEmMcThDc5o6"><span class="fl">Praxis</span><b>Brückenweg 6</b><small>3930 Visp · beim Bahnhof</small></a>
-        <a class="fact" href="#team"><span class="fl">Ihre Podologin</span><b>Beatrice Hildbrand Wyssen</b><small>dipl. Podologin HF</small></a>
+        <a class="fact" href="https://maps.app.goo.gl/1W1grKEmMcThDc5o6"><span class="fl">Praxis</span><b>Brückenweg 6</b><small>Postgebäude · 1. Stock</small></a>
+        <a class="fact" href="#team"><span class="fl">Ihre Podologin</span><b>Beatrice Hildbrand Wyssen</b><small>Podologin SPV</small></a>
       </div>
     </div>
     <div class="archwrap" aria-hidden="true">
-      <div class="arch"><span class="glow"></span><svg class="branch" viewBox="0 0 300 420" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M40 420V150A110 110 0 0 1 260 150V420"/><path class="draw" pathLength="1" style="animation-delay:.4s" d="M70 420V160A80 80 0 0 1 230 160V420"/><path class="draw" pathLength="1" style="animation-delay:.8s" d="M100 420V170A50 50 0 0 1 200 170V420"/></svg><span class="archtxt"><em>per pedes</em><small>Podologie · Visp</small></span></div>
+      <div class="arch"><img class="archimg" src="praxis-behandlungsstuhl.jpg" alt="" width="1250" height="1024"><span class="archfade"></span><svg class="branch" viewBox="0 0 300 420" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M18 420V150A132 132 0 0 1 282 150V420"/></svg></div>
       <div class="archline"></div>
-      <svg class="seal" viewBox="0 0 140 140">
-        <defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
-        <circle cx="70" cy="70" r="69" fill="#0f2e2a"/><circle cx="70" cy="70" r="62" fill="none" stroke="#d9bd8c" stroke-opacity=".5"/>
-        <g class="spin"><text fill="#d9bd8c" font-size="11.5" letter-spacing="3" font-family="Jost,sans-serif"><textPath href="#circ">DIPL. PODOLOGIN HF · PER PEDES · VISP ·</textPath></text></g>
-        <text x="70" y="82" text-anchor="middle" fill="#F3EDE3" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="300" font-size="36">pp</text>
-      </svg>
     </div>
   </div>
 </section>
 
-<div class="strip"><div class="wrap"><span>Dipl. Podologin HF</span><span>Sterile Instrumente</span><span>Sanft &amp; professionell</span></div></div>
+<div class="strip"><div class="wrap"><span>Podologin SPV</span><span>Sterile Instrumente</span><span>Sanft &amp; professionell</span></div></div>
 
 <section class="band" id="praxis">
   <div class="wrap">
-    <div class="head reveal"><p class="kick">Die Praxis</p><h2>Medizinische Sorgfalt, <em>spürbare</em> Ruhe.</h2><p class="lede">Helle Räume, Hygiene nach medizinischem Standard und eine ruhige Hand – gleich beim Bahnhof Visp.</p></div>
+    <div class="head reveal"><p class="kick">Die Praxis</p><h2>Medizinische Sorgfalt, <em>spürbare</em> Ruhe.</h2><p class="lede">Helle Räume, Hygiene nach medizinischem Standard und eine ruhige Hand – im Postgebäude Visp, 1. Stock.</p></div>
     <div class="grid g4" id="why"></div>
   </div>
-  <div class="wrap gallery g3p reveal">
-    <figure class="slot big"><span class="cam"></span><figcaption><b>Foto 1</b>Behandlungsraum – Querformat</figcaption></figure>
-    <figure class="slot"><span class="cam"></span><figcaption><b>Foto 2</b>Sterile Instrumente</figcaption></figure>
-    <figure class="slot"><span class="cam"></span><figcaption><b>Foto 3</b>Detail: Handtücher, Pflanzen</figcaption></figure>
+  <div class="wrap gallery g4p reveal">
+    <figure class="photo p1" data-lb><img src="praxis-behandlungsraum.jpg" alt="Heller Behandlungsraum der Praxis per pedes" width="1672" height="941" loading="lazy" decoding="async"><figcaption>Der Behandlungsraum</figcaption></figure>
+    <figure class="photo p2" data-lb><img src="praxis-empfang.jpg" alt="Empfang mit Bild und Pflanze" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Empfang</figcaption></figure>
+    <figure class="photo" data-lb><img src="praxis-behandlungsstuhl.jpg" alt="Behandlungsplatz mit Podologie-Stuhl und Instrumenten" width="1250" height="1024" loading="lazy" decoding="async"><figcaption>Behandlungsplatz</figcaption></figure>
+    <figure class="photo" data-lb><img src="praxis-wartebereich.jpg" alt="Wartebereich mit zwei Sesseln" width="1112" height="901" loading="lazy" decoding="async"><figcaption>Wartebereich</figcaption></figure>
+  </div>
+  <div class="lightbox" id="lb" aria-hidden="true" role="dialog" aria-label="Foto vergrössert">
+    <button class="lb-x" id="lbx" aria-label="Schliessen">✕</button>
+    <button class="lb-nav lb-prev" id="lbp" aria-label="Vorheriges Foto">←</button>
+    <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+    <button class="lb-nav lb-next" id="lbn" aria-label="Nächstes Foto">→</button>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="tk"><span>Podologische Komplexbehandlung</span><span>Hornhaut &amp; Hühneraugen</span><span>Eingewachsene Nägel</span><span>Nagelkorrekturspangen</span><span>Diabetischer Fuss</span><span>Beratung &amp; Prophylaxe</span><span>Podologische Komplexbehandlung</span><span>Hornhaut &amp; Hühneraugen</span><span>Eingewachsene Nägel</span><span>Nagelkorrekturspangen</span><span>Diabetischer Fuss</span><span>Beratung &amp; Prophylaxe</span></div></div>
+<div class="ticker" aria-hidden="true"><div class="tk"><span>Podologische Komplexbehandlung</span><span>Hornhaut &amp; Hühneraugen</span><span>Eingewachsene Nägel</span><span>Diabetischer Fuss</span><span>Beratung &amp; Prophylaxe</span><span>Nägel lackieren</span><span>Podologische Komplexbehandlung</span><span>Hornhaut &amp; Hühneraugen</span><span>Eingewachsene Nägel</span><span>Diabetischer Fuss</span><span>Beratung &amp; Prophylaxe</span><span>Nägel lackieren</span></div></div>
 
 <section class="band sand" id="leistungen">
   <div class="wrap">
@@ -404,16 +470,24 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
-<section class="band deep" id="team">
+<section class="band deep" id="team" style="--from:var(--sage);--to:var(--bg)">
   <div class="wrap team">
+    <div class="portraitwrap">
     <div class="portrait reveal">
-      <div class="curtain"><img src="beatrice-hildbrand-wyssen.jpg" alt="Beatrice Hildbrand Wyssen, dipl. Podologin HF" width="800" height="1000" loading="lazy" decoding="async"></div>
+        <div class="curtain"><img src="beatrice-hildbrand-wyssen.jpg" alt="Beatrice Hildbrand Wyssen, Podologin SPV" width="800" height="1000" loading="lazy" decoding="async"></div>
+      </div>
+      <svg class="seal sealstill" aria-hidden="true" viewBox="0 0 140 140">
+        <defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+        <circle cx="70" cy="70" r="69" fill="#0f2e2a"/><circle cx="70" cy="70" r="62" fill="none" stroke="#d9bd8c" stroke-opacity=".5"/>
+        <g><text fill="#d9bd8c" font-size="11.5" letter-spacing="3" font-family="Jost,sans-serif"><textPath href="#circ">PODOLOGIN SPV · PER PEDES · VISP ·</textPath></text></g>
+        <g transform="translate(53.0 33.0) scale(0.2000)"><path d="M12 214 V88 A73 73 0 0 1 158 88 V214" fill="none" stroke="#F3EDE3" stroke-width="2.00"/><path d="M0 214 H170" fill="none" stroke="#F3EDE3" stroke-width="2.00"/><g transform="translate(-0.3 146) scale(.68)"><path d="M58 0 C57 22 54 40 48 54 C42 68 42 84 58 88 C78 92 94 82 112 82 C132 82 150 90 172 90 C190 90 204 86 207 79 C209 73 204 69 194 67 C166 62 136 54 113 40 C99 31 90 18 87 0" fill="none" stroke="#F3EDE3" stroke-width="3.68" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 69 C197 69 200 73 199 77" fill="none" stroke="#F3EDE3" stroke-width="3.68" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+      </svg>
     </div>
     <div class="reveal">
       <p class="kick">Über mich</p>
       <h2>Beatrice Hildbrand Wyssen</h2>
-      <p class="role">Dipl. Podologin HF · Inhaberin</p>
-      <p class="lede">Ruhige Hand, präzises Arbeiten, ein offenes Ohr. Schwerpunkte: eingewachsene Nägel, diabetischer Fuss und Spangentechnik.</p>
+      <p class="role">Podologin SPV · Inhaberin</p>
+      <p class="lede">Ruhige Hand, präzises Arbeiten, ein offenes Ohr. Schwerpunkte: eingewachsene Nägel, diabetischer Fuss und Hornhaut.</p>
       <blockquote>Ich nehme mir Zeit. Jeder Fuss ist anders – deshalb arbeite ich individuell, evidenzbasiert und sanft.</blockquote>
     </div>
   </div>
@@ -429,36 +503,32 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="band sand" id="preise">
   <div class="wrap grid g2" style="gap:clamp(36px,6vw,88px)">
-    <div class="reveal"><p class="kick">Preise</p><h2>Transparent und <em>fair</em>.</h2><p class="lede">Preise nach Befund und Zeitaufwand. Gerne erstelle ich vorab einen Kostenvoranschlag. Je nach Zusatzversicherung werden Kosten übernommen.</p></div>
-    <div class="reveal"><table id="prices"></table><p class="note">Preise werden vor dem Livegang final bestätigt.</p></div>
+    <div class="reveal"><p class="kick">Preise</p><h2>Transparent und <em>fair</em>.</h2><p class="lede">Klare Preise ohne Überraschungen. Bezahlt wird direkt in der Praxis – die Behandlung wird nicht über die Krankenkasse abgerechnet.</p></div>
+    <div class="reveal"><table id="prices"></table><p class="note">Preise gültig ab 1. Dezember 2026.</p></div>
   </div>
 </section>
 
-<section class="band deep" id="gutscheine">
+<section class="band deep" id="gutscheine" style="--from:var(--sage);--to:var(--bg)">
   <div class="wrap grid g2" style="gap:clamp(36px,6vw,88px);align-items:center">
     <div class="reveal">
       <p class="kick">Gutscheine</p>
       <h2>Leichtigkeit <em>verschenken</em>.</h2>
       <p class="lede" style="color:#d3cabb">Ein Geschenkgutschein für eine Behandlung bei per pedes – für Geburtstage, Weihnachten oder einfach als Dankeschön. Wählen Sie einen Wunschbetrag oder eine bestimmte Behandlung.</p>
       <ul class="vlist">
-        <li>Digital per E-Mail oder elegant gedruckt</li>
+        <li>Liebevoll gestaltet – ein Geschenk zum Überreichen</li>
         <li>Wunschbetrag oder bestimmte Behandlung</li>
         <li>Persönliche Widmung möglich</li>
       </ul>
       <div class="ctas"><a class="btn gold" href="https://wa.me/41787751917?text=Guten%20Tag%20Frau%20Hildbrand%20Wyssen%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Gutschein%20bestellen.">Gutschein per WhatsApp bestellen</a><a class="btn line" href="tel:+41787751917">078 775 19 17</a></div>
     </div>
-    <div class="reveal voucher-wrap" aria-hidden="true">
-      <div class="voucher">
-        <div class="v-top"><span class="v-logo">Podologie <i>per pedes</i></span><span class="v-no">Visp</span></div>
-        <div class="v-mid"><span>Geschenkgutschein</span><b>Für eine Auszeit für Ihre Füsse</b></div>
-        <div class="v-bot"><span>Für ____________________</span><span>Von ______________</span></div>
-      </div>
+    <div class="reveal vwrap">
+      <figure class="vphoto"><div class="curtain"><img src="gutschein.jpg" alt="Geschenkgutschein von per pedes" width="619" height="1100" loading="lazy" decoding="async"></div></figure>
     </div>
   </div>
 </section>
 
 <section class="band" id="termine">
-  <div class="wrap grid g2" style="gap:clamp(36px,6vw,88px)">
+  <div class="wrap grid g2" style="gap:clamp(36px,6vw,88px);align-items:center">
     <div class="reveal">
       <p class="kick">Termin buchen</p><h2>Ihr Termin bei <em>per pedes</em>.</h2>
       <p class="lede">Am schnellsten per Telefon oder WhatsApp. Ich bestätige Ihren Termin persönlich.</p>
@@ -466,29 +536,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <a class="btn big" href="tel:+41787751917"><span>Jetzt anrufen</span><small>078 775 19 17</small></a>
         <a class="btn ghost big" href="https://wa.me/41787751917?text=Guten%20Tag%20Frau%20Hildbrand%20Wyssen%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%20vereinbaren."><span>WhatsApp schreiben</span><small>Nachricht ist schon vorbereitet</small></a>
       </div>
-      <div class="hours" style="margin-top:34px">
-        <h3>Öffnungszeiten</h3>
-        <table id="hours"></table>
-        <p class="note" id="today"></p>
-      </div>
+      <p class="cancel">Können Sie einen Termin nicht einhalten, melden Sie sich bitte <b>mindestens 24 Stunden vorher</b> ab. So sparen Sie sich die Verrechnung des Termins.</p>
+      <p class="micro" style="margin-top:14px">Bitte 5 Minuten früher eintreffen.</p>
     </div>
-    <div class="reveal">
-      <details class="formbox">
-        <summary>Lieber schriftlich? <em>Wunschtermin anfragen</em></summary>
-    <form id="book" novalidate>
-      <div class="two">
-        <label>Vorname und Name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label>Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
-      </div>
-      <label>E-Mail<input id="f-mail" name="mail" type="email" autocomplete="email"></label>
-      <label>Behandlung<select id="f-svc" name="svc"></select></label>
-      <label>Wunschtag<select id="f-day" name="day"><option>Egal</option><option>Montag</option><option>Dienstag</option><option>Mittwoch</option></select></label>
-      <label>Nachricht (optional)<textarea id="f-msg" name="msg"></textarea></label>
-      <button class="btn" type="submit">Termin anfragen</button>
-      <p class="ok" id="ok" role="status">Vorschau: Das Formular wird beim Livegang mit Ihrer E-Mail verbunden.</p>
-      <p class="micro">Bitte 5 Minuten früher eintreffen.</p>
-    </form>
-      </details>
+    <div class="hours reveal">
+      <h3>Öffnungszeiten</h3>
+      <table id="hours"></table>
+      <p class="note" id="today"></p>
     </div>
   </div>
 </section>
@@ -504,11 +558,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="wrap grid g2" style="gap:clamp(36px,6vw,88px)">
     <div class="reveal">
       <p class="kick">Kontakt &amp; Anfahrt</p><h2>Ich freue mich auf <em>Sie</em>.</h2>
+      <p class="floor">Bitte beachten: per pedes finden Sie im <b>Postgebäude im 1. Stock</b>.</p>
       <dl>
         <dt>Adresse</dt><dd>Podologie per pedes<br>Brückenweg 6, 3930 Visp</dd>
         <dt>Telefon</dt><dd><a href="tel:+41787751917">078 775 19 17</a></dd>
-        <dt>E-Mail</dt><dd>info@podologieperpedes.ch</dd>
-        <dt>ÖV</dt><dd>Wenige Gehminuten ab Bahnhof Visp</dd>
+        <dt>Lage</dt><dd>Im Postgebäude, <b>1. Stock</b></dd>
       </dl>
     </div>
     <div class="map reveal">
@@ -522,8 +576,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
-<section class="band cta">
+<section class="band cta" style="--from:var(--bg)">
   <div class="wrap reveal">
+    <img class="cta-mark" src="perpedes-bogen-gold.svg" alt="" width="178" height="228">
     <h2>Sie sollen leicht(er) gehen – ich kümmere mich um den <em>Rest</em>.</h2>
     <a class="btn gold" href="#termine">Termin buchen</a>
   </div>
@@ -535,8 +590,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <p class="kick">Rechtliches</p>
     <h2>Impressum</h2>
     <h3>Verantwortlich für diese Website</h3>
-    <p>Podologie per pedes<br>Beatrice Hildbrand Wyssen, dipl. Podologin HF<br>Brückenweg 6<br>3930 Visp<br>Schweiz</p>
-    <p>Telefon: 078 775 19 17<br>E-Mail: info@podologieperpedes.ch</p>
+    <p>Podologie per pedes<br>Beatrice Hildbrand Wyssen, Podologin SPV<br>Brückenweg 6<br>3930 Visp<br>Schweiz</p>
+    <p>Telefon: 078 775 19 17<br>WhatsApp: 078 775 19 17</p>
     <p class="todo">UID-Nummer: nur angeben, falls die Praxis im Handelsregister eingetragen ist.</p>
     <h3>Haftungsausschluss</h3>
     <p>Die Inhalte dieser Website wurden mit grosser Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird jedoch keine Gewähr übernommen. Die Informationen ersetzen keine persönliche Beratung oder ärztliche Abklärung.</p>
@@ -554,23 +609,21 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <h2>Datenschutzerklärung</h2>
     <p>Der Schutz Ihrer Personendaten ist mir wichtig. Diese Erklärung informiert Sie gemäss dem Schweizer Datenschutzgesetz (DSG), welche Daten beim Besuch dieser Website bearbeitet werden.</p>
     <h3>1. Verantwortliche Stelle</h3>
-    <p>Beatrice Hildbrand Wyssen, Podologie per pedes, Brückenweg 6, 3930 Visp, 078 775 19 17, info@podologieperpedes.ch</p>
+    <p>Beatrice Hildbrand Wyssen, Podologie per pedes, Brückenweg 6, 3930 Visp, 078 775 19 17</p>
     <h3>2. Besuch der Website</h3>
     <p>Beim Aufruf der Website speichert der Hosting-Anbieter automatisch technische Daten wie IP-Adresse, Datum, Uhrzeit, Browser und Betriebssystem. Diese Daten dienen dem sicheren Betrieb der Website und werden nicht mit anderen Daten zusammengeführt. Die Website wird über Cloudflare, Inc. (USA) bereitgestellt. Dabei können Daten in die USA übermittelt werden.</p>
     <h3>3. Keine Cookies, kein Tracking</h3>
     <p>Diese Website setzt keine Cookies zu Analyse- oder Werbezwecken und verwendet keine Tracking-Tools.</p>
     <h3>4. Schriften</h3>
     <p>Für die Darstellung werden Schriften von Google Fonts (Google LLC, USA) geladen. Dabei wird Ihre IP-Adresse an Google übermittelt.</p>
-    <h3>5. Terminanfrage über das Formular</h3>
-    <p>Wenn Sie das Formular nutzen, werden Ihre Angaben (Name, Telefon, E-Mail, gewünschte Behandlung, Nachricht) per E-Mail an mich übermittelt und nur zur Bearbeitung Ihrer Anfrage verwendet. Für die Übermittlung wird der Dienst Formspree (USA) eingesetzt. Bitte senden Sie über das Formular keine ausführlichen Gesundheitsangaben – diese besprechen wir persönlich in der Praxis.</p>
-    <h3>6. Kontakt per Telefon, E-Mail oder WhatsApp</h3>
+    <h3>5. Kontakt per Telefon oder WhatsApp</h3>
     <p>Wenn Sie mich kontaktieren, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage gespeichert. Bei Kontakt über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (Meta Platforms). Wenn Sie das nicht möchten, rufen Sie bitte an.</p>
-    <h3>7. Google Maps</h3>
+    <h3>6. Google Maps</h3>
     <p>Die Website enthält einen Link zu Google Maps. Erst wenn Sie ihn antippen, gelangen Sie zu Google, wo dessen Datenschutzbestimmungen gelten.</p>
-    <h3>8. Patientendaten</h3>
+    <h3>7. Patientendaten</h3>
     <p>Daten aus Behandlungen (Gesundheitsdaten) werden vertraulich behandelt, unterstehen der beruflichen Schweigepflicht und werden gemäss den gesetzlichen Aufbewahrungsfristen aufbewahrt.</p>
-    <h3>9. Ihre Rechte</h3>
-    <p>Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen sowie deren Berichtigung oder Löschung beantragen. Wenden Sie sich dazu an die oben genannte Adresse.</p>
+    <h3>8. Ihre Rechte</h3>
+    <p>Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen sowie deren Berichtigung oder Löschung beantragen. Wenden Sie sich dazu an die oben genannte Adresse oder Telefonnummer.</p>
     <p class="note">Stand: November 2026</p>
   </div>
 </section>
@@ -579,7 +632,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <footer class="site-foot">
   <div class="wrap">
-    <div><span class="logo" style="font-size:24px">Podologie <i>per pedes</i></span><br>Brückenweg 6, 3930 Visp · 078 775 19 17<br>© 2026 Podologie per pedes – Beatrice Hildbrand Wyssen</div>
+    <div><img class="footlogo" src="perpedes-logo-weiss.svg" alt="per pedes – Podologie Visp" width="220" height="100"><br>Brückenweg 6, 3930 Visp · 078 775 19 17<br>© 2026 Podologie per pedes – Beatrice Hildbrand Wyssen</div>
     <nav aria-label="Footer"><a href="#faq">FAQ</a><a href="#gutscheine">Gutscheine</a><a href="#datenschutz">Datenschutz</a><a href="#impressum">Impressum</a></nav>
     <p class="emerg">Bei akuten Infektionen oder Verletzungen wenden Sie sich bitte zuerst an Ihre Ärztin, Ihren Arzt oder eine Notfallpraxis.</p>
   </div>
@@ -588,11 +641,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-const why=[["I","Medizinische Expertise","Diplomierte Podologin HF mit fortlaufender Weiterbildung."],["II","Hygiene auf Klinikniveau","Sterile Instrumente und validierte Prozesse – nach jeder Behandlung."],["III","Sanft & professionell","Ruhige Hand, präzise Technik und genügend Zeit für jede Behandlung."],["IV","Diskretion & Komfort","Ruhige, helle Räume, barrierearm mit Lift, persönliche Betreuung."]];
-const svc=[["Podologische Komplexbehandlung","Gründliche, sanfte Behandlung von Haut und Nägeln. Inklusive Anamnese, fachgerechtem Schnitt und Schliff, Hornhaut-Management und Pflegeempfehlung."],["Hornhaut & Hühneraugen","Schonende Entfernung mit medizinischen Instrumenten. Ziel: Druckfreiheit, glatte Haut, anhaltende Entlastung."],["Eingewachsene Nägel","Präzise Entlastung, Desinfektion und Formkorrektur – sanft und professionell. Wenn sinnvoll mit modernen Spangensystemen."],["Nagelkorrekturspangen","Dauerhafte Formkorrektur bei eingerollten oder wiederkehrenden Problemnägeln. Individuell angepasst, im Alltag gut tragbar."],["Diabetischer Fuss","Risikoangepasste podologische Pflege, Druckstellen-Management und frühzeitige Problemerkennung in Abstimmung mit Ärztinnen und Ärzten."],["Beratung & Prophylaxe","Individuelle Pflege- und Schuhanalyse – zum Beispiel vor langen Wanderungen."]];
+const why=[["I","Medizinische Expertise","Podologin SPV mit fortlaufender Weiterbildung."],["II","Hygiene auf Klinikniveau","Sterile Instrumente und validierte Prozesse – nach jeder Behandlung."],["III","Sanft & professionell","Ruhige Hand, präzise Technik und genügend Zeit für jede Behandlung."],["IV","Diskretion & Komfort","Ruhige, helle Räume und persönliche Betreuung."]];
+const svc=[["Podologische Komplexbehandlung","Gründliche, sanfte Behandlung von Haut und Nägeln. Inklusive Anamnese, fachgerechtem Schnitt und Schliff, Hornhaut-Management und Pflegeempfehlung."],["Hornhaut & Hühneraugen","Schonende Entfernung mit medizinischen Instrumenten. Ziel: Druckfreiheit, glatte Haut, anhaltende Entlastung."],["Eingewachsene Nägel","Präzise Entlastung, Desinfektion und Formkorrektur – sanft und professionell."],["Diabetischer Fuss","Risikoangepasste podologische Pflege, Druckstellen-Management und frühzeitige Problemerkennung in Abstimmung mit Ärztinnen und Ärzten."],["Beratung & Prophylaxe","Individuelle Pflege- und Schuhanalyse – zum Beispiel vor langen Wanderungen."]];
 const reviews=[["Man fühlt sich sofort wohl und bestens aufgehoben.","Jessica B."],["Beatrice ist eine hervorragende Podologin! Sehr kompetent, freundlich und professionell.","Yvonne"],["Besonders vor meinen langen Wanderungen weiss sie meine Füsse bestens vorzubereiten.","Sarah V."],["Ich fühlte mich danach viel befreiter und sauberer.","Finn G."]];
-const prices=[["Ersttermin","60–75 Min., inkl. Anamnese","CHF 130–160"],["Folgetermin","45–60 Min.","CHF 110–140"],["Nagelkorrekturspange","je nach System","CHF 80–180"],["Hausbesuch","auf Anfrage","zzgl. Wegpauschale"]];
-const faq=[["Wie fühlt sich eine Behandlung an?","Ich arbeite sanft, präzise und professionell. Die meisten Kundinnen und Kunden empfinden die Behandlung als angenehm und spüren direkt eine Entlastung."],["Wie hygienisch ist es?","Instrumente werden nach jeder Behandlung sterilisiert (Autoklav). Flächen werden desinfiziert und dokumentiert."],["Was soll ich zum Termin mitbringen?","Wenn vorhanden: ärztliche Berichte oder Ihre Medikamentenliste sowie Ihre Alltagsschuhe."],["Werden Kosten übernommen?","Je nach Zusatzversicherung. Sie erhalten eine nachvollziehbare Rechnung."],["Gibt es Gutscheine?","Ja – als eleganten Geschenkgutschein, digital oder gedruckt."]];
+const prices=[["Behandlung","60 Minuten","CHF 96.–"],["Teilbehandlung","30 Minuten","CHF 52.–"],["Nägel lackieren","","CHF 10.–"]];
+const faq=[["Wie fühlt sich eine Behandlung an?","Ich arbeite sanft, präzise und professionell. Die meisten Kundinnen und Kunden empfinden die Behandlung als angenehm und spüren direkt eine Entlastung."],["Wie hygienisch ist es?","Instrumente werden nach jeder Behandlung sterilisiert (Autoklav). Flächen werden desinfiziert und dokumentiert."],["Was soll ich zum Termin mitbringen?","Bringen Sie gerne Ihre Alltagsschuhe mit – mehr braucht es nicht."],["Übernimmt die Krankenkasse die Kosten?","Nein. Die Behandlung wird nicht über die Krankenkasse abgerechnet, sondern direkt in der Praxis bezahlt."],["Was, wenn ich einen Termin absagen muss?","Bitte melden Sie sich mindestens 24 Stunden vorher telefonisch oder per WhatsApp ab. Später abgesagte oder verpasste Termine werden verrechnet."],["Gibt es Gutscheine?","Ja – als eleganten Geschenkgutschein, digital oder gedruckt."]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 $("why").innerHTML=why.map(w=>`<div class="tile reveal"><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join("");
@@ -601,16 +654,7 @@ $("reviews").innerHTML=reviews.map(r=>`<figure><p>«${esc(r[0])}»</p><figcaptio
 $("prices").innerHTML=prices.map(p=>`<tr><td>${esc(p[0])}<small>${esc(p[1])}</small></td><td class="p">${esc(p[2])}</td></tr>`).join("");
 $("faqlist").innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 const hours=[["Montag","07:30–11:30\n13:00–16:00"],["Dienstag","07:30–11:30\n13:00–16:00"],["Mittwoch","08:00–11:00"],["Donnerstag",""],["Freitag",""],["Samstag",""],["Sonntag",""]];
-$("f-svc").innerHTML=svc.map(s=>`<option>${esc(s[0])}</option>`).join("")+"<option>Weiss ich noch nicht</option>";
-// Formular: beim Livegang hier die Formspree-ID eintragen (z. B. "xyzabcd")
-const FORM_ID="";
-$("book").addEventListener("submit",async e=>{e.preventDefault();const ok=$("ok");
-  if(!$("f-name").value.trim()||(!$("f-tel").value.trim()&&!$("f-mail").value.trim())){ok.textContent="Bitte Name und Telefon oder E-Mail angeben.";ok.style.display="block";return}
-  if(!FORM_ID){ok.textContent="Vorschau: Das Formular wird beim Livegang mit Ihrer E-Mail verbunden.";ok.style.display="block";return}
-  try{const r=await fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",headers:{Accept:"application/json"},body:new FormData(e.target)});
-    ok.textContent=r.ok?"Vielen Dank! Ich melde mich innerhalb von 24 Stunden bei Ihnen.":"Das hat leider nicht geklappt. Bitte rufen Sie an: 078 775 19 17.";if(r.ok)e.target.reset()}
-  catch(err){ok.textContent="Das hat leider nicht geklappt. Bitte rufen Sie an: 078 775 19 17."}
-  ok.style.display="block"});
+
 const wd=(new Date().getDay()+6)%7;
 $("hours").innerHTML=hours.map((h,i)=>`<tr class="${h[1]?"":"closed"}${i===wd?" now":""}"><td>${esc(h[0])}</td><td class="p">${h[1]?esc(h[1]).replace("\n","<br>"):"Geschlossen"}</td></tr>`).join("");
 {const n=new Date(),mins=n.getHours()*60+n.getMinutes(),slots={0:[[450,690],[780,960]],1:[[450,690],[780,960]],2:[[480,660]]}[wd]||[];
@@ -645,6 +689,17 @@ if(!reduce&&window.Lenis){try{const L=new Lenis({duration:1.25,easing:t=>Math.mi
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length<2)return;const el=document.querySelector(id);if(!el)return;if(el.classList.contains("legal"))return;e.preventDefault();L.scrollTo(el,{offset:-70})}));
 }catch(err){}}
 
+// Parallaxe im Vollbild-Band
+{const bi=document.querySelector(".pband-img img");if(bi&&!reduce){let t=false;const run=()=>{t=false;const r=bi.closest(".pband").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${(k*-9).toFixed(2)}%) scale(1.02)`};addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(run)}},{passive:true});run();}}
+// Lightbox für Praxisfotos
+{const figs=[...document.querySelectorAll("[data-lb]")],lb=$("lb"),li=$("lbi"),lc=$("lbc");let k=0;
+const show=n=>{k=(n+figs.length)%figs.length;const im=figs[k].querySelector("img");li.src=im.getAttribute("src");li.alt=im.alt;lc.textContent=figs[k].querySelector("figcaption").textContent};
+const open=n=>{show(n);lb.classList.add("open");lb.setAttribute("aria-hidden","false");$("lbx").focus()};
+const close=()=>{lb.classList.remove("open");lb.setAttribute("aria-hidden","true")};
+figs.forEach((f,n)=>{f.tabIndex=0;f.addEventListener("click",()=>open(n));f.addEventListener("keydown",e=>{if(e.key==="Enter")open(n)})});
+$("lbx").addEventListener("click",close);$("lbp").addEventListener("click",()=>show(k-1));$("lbn").addEventListener("click",()=>show(k+1));
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(k+1);if(e.key==="ArrowLeft")show(k-1)});}
 }
 </script>
 </body>
